@@ -1,0 +1,45 @@
+name: Update casks
+# Follows new MyXterm releases. Runs a few times a day, on demand, or when the MyXterm release build sends
+# a "myxterm-release" repository_dispatch. Reads only public release data; writes only to this repo.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [myxterm-release]
+permissions:
+  contents: write
+concurrency:
+  group: update-casks
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Rewrite casks from the latest releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/update-casks.sh
+      - name: Check the casks
+        if: hashFiles('Casks/*.rb') != ''
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_FROM_API: "1"
+        run: |
+          brew tap-new --no-git local/check >/dev/null
+          d="$(brew --repository)/Library/Taps/local/homebrew-check/Casks"
+          mkdir -p "$d" && cp Casks/*.rb "$d/"
+          brew trust local/check
+          for f in Casks/*.rb; do
+            c="local/check/$(basename "$f" .rb)"
+            brew style --cask "$c"
+            brew audit --cask --strict "$c"
+          done
+      - name: Commit
+        run: |
+          git add -A Casks
+          if git diff --cached --quiet; then echo "casks up to date"; exit 0; fi
+          git -c user.name="myxterm-tap-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Update casks: $(git diff --cached --name-only | xargs -n1 basename | tr '\n' ' ')"
+          git push
