@@ -1,6 +1,6 @@
 cask "myxterm@rc" do
-  version "0.1.0-rc.4"
-  sha256 "8c028b67b79adb7f69f5f2faf42d1ce18fa98e553a85ec83d85295ee48f25f3f"
+  version "0.1.0-rc.5"
+  sha256 "0d3aed82fbf1a2a050ed1e48ef285406d1ce8b7ead18ede82779bccf0a6a9c98"
 
   url "https://github.com/adramelech/MyXterm/releases/download/v#{version}/myxterm-macos-arm64-v#{version}.dmg",
       verified: "github.com/adramelech/MyXterm/"
