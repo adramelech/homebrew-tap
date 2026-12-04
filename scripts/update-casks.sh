@@ -37,8 +37,7 @@ cask "$token" do
   version "$ver"
   sha256 "$sha"
 
-  url "https://github.com/$SRC/releases/download/v#{version}/myxterm-macos-arm64-v#{version}.dmg",
-      verified: "github.com/$SRC/"
+  url "https://github.com/$SRC/releases/download/v#{version}/myxterm-macos-arm64-v#{version}.dmg"
   name "$name"
   desc "Free, open-source SSH, RDP, serial and SFTP workstation"
   homepage "https://myxterm.org/"

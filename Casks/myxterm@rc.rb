@@ -2,8 +2,7 @@ cask "myxterm@rc" do
   version "0.1.0-rc.5"
   sha256 "0d3aed82fbf1a2a050ed1e48ef285406d1ce8b7ead18ede82779bccf0a6a9c98"
 
-  url "https://github.com/adramelech/MyXterm/releases/download/v#{version}/myxterm-macos-arm64-v#{version}.dmg",
-      verified: "github.com/adramelech/MyXterm/"
+  url "https://github.com/adramelech/MyXterm/releases/download/v#{version}/myxterm-macos-arm64-v#{version}.dmg"
   name "MyXterm (release candidates)"
   desc "Free, open-source SSH, RDP, serial and SFTP workstation"
   homepage "https://myxterm.org/"
