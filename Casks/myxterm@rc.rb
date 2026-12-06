@@ -1,8 +1,11 @@
 cask "myxterm@rc" do
-  version "0.1.0"
-  sha256 "9a122555f6de993aee65a6d0401542c3e3a6a79474e5aa17e2a3e9442094aeaa"
+  arch arm: "arm64", intel: "x86_64"
 
-  url "https://github.com/adramelech/MyXterm/releases/download/v#{version}/myxterm-macos-arm64-v#{version}.dmg"
+  version "0.1.0"
+  sha256 arm:   "9a122555f6de993aee65a6d0401542c3e3a6a79474e5aa17e2a3e9442094aeaa",
+         intel: "292a4072af78958329631c67be580ce6b24061fd7043b79adca3e473b27cd77e"
+
+  url "https://github.com/adramelech/MyXterm/releases/download/v#{version}/myxterm-macos-#{arch}-v#{version}.dmg"
   name "MyXterm (release candidates)"
   desc "Free, open-source SSH, RDP, serial and SFTP workstation"
   homepage "https://myxterm.org/"
@@ -13,7 +16,6 @@ cask "myxterm@rc" do
   end
 
   conflicts_with cask: "myxterm"
-  depends_on arch: :arm64
   depends_on macos: :ventura
 
   app "MyXterm.app"
