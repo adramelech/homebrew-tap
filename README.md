@@ -2,7 +2,7 @@
 
 [MyXterm](https://myxterm.org) is a free, open-source workstation for SSH, RDP, serial, SFTP and tunnels on macOS, Windows and Linux.
 
-## Install (macOS, Apple silicon, macOS 13 or later)
+## Install (macOS 13 or later; Apple silicon, and Intel for releases that have an Intel package)
 
 ```bash
 brew install --cask adramelech/tap/myxterm
@@ -17,7 +17,7 @@ brew install --cask adramelech/tap/myxterm@rc
 Upgrade with `brew upgrade --cask`. Remove with `brew uninstall --cask myxterm`; add `--zap` to also delete your saved
 sessions and settings (`~/.ssh` is never touched).
 
-The MyXterm app is signed with a Developer ID and notarized by Apple. Each cask pins the SHA-256 of the DMG from the
+The MyXterm app is signed with a Developer ID and notarized by Apple. Each cask pins the SHA-256 of the DMG (one per architecture once a release has an Intel DMG, picked by Homebrew for your Mac) from the
 [GitHub release](https://github.com/adramelech/MyXterm/releases), and the hash is checked against the release's `SHA256SUMS`.
 
 ## How it updates
