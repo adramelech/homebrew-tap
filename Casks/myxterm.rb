@@ -1,9 +1,9 @@
 cask "myxterm" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.1.0"
-  sha256 arm:   "9a122555f6de993aee65a6d0401542c3e3a6a79474e5aa17e2a3e9442094aeaa",
-         intel: "292a4072af78958329631c67be580ce6b24061fd7043b79adca3e473b27cd77e"
+  version "0.1.1"
+  sha256 arm:   "c8f31f2e432822e76a9b3945d698c0a7d488361df69f611eec0e3e823aa3e2ea",
+         intel: "b5738411db863cda70cbc6c27ed9697a9b87c47510e916a7f76960d569843a03"
 
   url "https://github.com/adramelech/MyXterm/releases/download/v#{version}/myxterm-macos-#{arch}-v#{version}.dmg"
   name "MyXterm"
