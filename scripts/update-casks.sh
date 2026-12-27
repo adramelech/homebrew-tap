@@ -61,7 +61,7 @@ render() { # $1 cask token, $2 tag, $3 output file
 cask "$token" do
 $head
   name "$name"
-  desc "Free, open-source SSH, RDP, serial and SFTP workstation"
+  desc "Free, open-source SSH, RDP, VNC, serial and SFTP workstation"
   homepage "https://myxterm.org/"
 
   livecheck do
