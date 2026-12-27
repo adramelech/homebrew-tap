@@ -1,13 +1,13 @@
 cask "myxterm" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "1.0.0"
-  sha256 arm:   "fd2370c7dc24152caf72f385306a9245096d35d06e201d652dc91ce4d76fa2a8",
-         intel: "f19cbeccbe516f42cf7dd5bc48a2b5b3c6bf0ae36808305b4426a371f58db868"
+  version "1.0.1"
+  sha256 arm:   "3ee709185e59e5556fedeeff1ef6a635ffb67d963cfd45fe42c6715a0ca0f043",
+         intel: "efb10cb0215479f2287da45563668570b49d88ea87b6ddb085306db732bd40c0"
 
   url "https://github.com/adramelech/MyXterm/releases/download/v#{version}/myxterm-macos-#{arch}-v#{version}.dmg"
   name "MyXterm"
-  desc "Free, open-source SSH, RDP, VNC, serial and SFTP workstation"
+  desc "Free, open-source SSH, RDP, serial and SFTP workstation"
   homepage "https://myxterm.org/"
 
   livecheck do
