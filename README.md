@@ -1,6 +1,6 @@
 # MyXterm Homebrew tap
 
-[MyXterm](https://myxterm.org) is a free, open-source workstation for SSH, RDP, serial, SFTP and tunnels on macOS, Windows and Linux.
+[MyXterm](https://myxterm.org) is a free, open-source workstation for SSH, RDP, VNC, SFTP, FTP, S3, serial ports and tunnels on macOS, Windows and Linux.
 
 ## Install (macOS 13 or later; Apple silicon, and Intel for releases that have an Intel package)
 
