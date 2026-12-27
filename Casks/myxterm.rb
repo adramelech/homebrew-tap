@@ -7,7 +7,7 @@ cask "myxterm" do
 
   url "https://github.com/adramelech/MyXterm/releases/download/v#{version}/myxterm-macos-#{arch}-v#{version}.dmg"
   name "MyXterm"
-  desc "Free, open-source SSH, RDP, serial and SFTP workstation"
+  desc "Free, open-source SSH, RDP, VNC, serial and SFTP workstation"
   homepage "https://myxterm.org/"
 
   livecheck do
